@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>socket chat</title>
+</head>
+<body>
+    <h1>Socket test</h1>
+    <div id="chat_content">
+
+
+    </div>
+    <input id="message_content" type="text" placeholder="send message">
+    <button id="btn">send message</button>
+   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+    <script>
+        const socket=io('http://localhost:5000')
+        
+        let btn =document.querySelector('#btn')
+        socket.emit("addUser","691cbcf7f072bea22b0c9e45")
+            socket.on("receiveMessage",(data)=>{
+                console.log("message received: ",data)
+                let p=document.createElement('p')
+                p.textContent=data.text
+                document.querySelector('#chat_content').appendChild(p)
+            })
+        btn.addEventListener('click',function(){
+            let message= document.querySelector('#message_content').value
+            socket.emit("sendMessage",{
+                senderID:"691cbcf7f072bea22b0c9e45",
+                receiverID:"691b833d21c7bb4e03a0337d",
+                text:message
+            })
+
+
+        })
+    </script>
+</body>
+</html>
